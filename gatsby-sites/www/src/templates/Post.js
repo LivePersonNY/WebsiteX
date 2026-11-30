@@ -14,6 +14,8 @@ import { Link, graphql } from "gatsby";
 import Breadcrumb from "../components/Breadcrumb";
 import { replaceMarketoWithHubSpot } from "../utils/hubspotForms";
 
+import { getBlogAuthors, authorSchema } from "../utils/blogAuthors";
+
 const BlogPost = ({ data: { previous, next, post, staged } }) => {
   if (
     staged &&
@@ -24,6 +26,7 @@ const BlogPost = ({ data: { previous, next, post, staged } }) => {
   }
 
   post = post || staged;
+  const authors = getBlogAuthors(post);
 
   const featuredImage = {
     data: post.featuredImage?.node?.mediaItemUrl || ``,
@@ -133,7 +136,7 @@ const BlogPost = ({ data: { previous, next, post, staged } }) => {
         meta={meta}
         canonical={canonical}
         robots={robots.join(", ")}
-        schema={post.seo.schema.raw}
+        schema={authorSchema(post.seo.schema.raw, authors, canRoot)}
       />
       <div className="container">
         <div className="row justify-content-md-center">
@@ -147,14 +150,7 @@ const BlogPost = ({ data: { previous, next, post, staged } }) => {
               </p>
               <h1>{post.title}</h1>
               <p className="h3 mb-4">{Parser(post.excerpt)}</p>
-              {post.author?.node?.id && (
-                <Bio
-                  id={post.author.node.id}
-                  date={post.date}
-                  readingTime={post.seo.readingTime}
-                  multiAuthors={post.postAuthors.nodes}
-                />
-              )}
+              <Bio authors={authors} date={post.date} readingTime={post.seo.readingTime} />
               <img
                 className="my-4 rounded-3 w-100"
                 src={featuredImage.data}
@@ -205,18 +201,9 @@ export const pageQuery = graphql`
       blogContentType
       postAuthors {
         nodes {
-          uri
-        }
-      }
-      author {
-        node {
           id
-          firstName
-          lastName
-          url
-          avatar {
-            url
-          }
+          name
+          slug
         }
       }
       seo {
@@ -275,18 +262,9 @@ export const pageQuery = graphql`
       blogFormThankYou
       postAuthors {
         nodes {
-          uri
-        }
-      }
-      author {
-        node {
           id
-          firstName
-          lastName
-          url
-          avatar {
-            url
-          }
+          name
+          slug
         }
       }
       seo {

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Link, graphql } from 'gatsby';
 import Parse from 'html-react-parser';
+import { getBlogAuthors } from '../utils/blogAuthors';
 
 export default function Post({ post, kicker, root, classes, isFeatured, index }) {
     const featuredImage = {
@@ -12,7 +13,7 @@ export default function Post({ post, kicker, root, classes, isFeatured, index })
 
     const featured = isFeatured;
 
-    const author = post?.author?.node;
+    const authors = getBlogAuthors(post);
     const slugRoot = root ? root + '/' : '';
 
     let imgLoading = index <= 5 ? 'eager' : featured ? 'eager' : 'lazy';
@@ -37,11 +38,10 @@ export default function Post({ post, kicker, root, classes, isFeatured, index })
                         <h3 className="card1" itemProp="headline">
                             {Parse(post.title)}
                         </h3>
-                        {author && (
-                            <p className="h5">
-                                {author.firstName} {author.lastName} &bull; {post.seo.readingTime} minutes
-                            </p>
-                        )}
+                        <p className="h5">
+                            {authors.length > 0 && <>{authors.map((author) => author.name).join(', ')} &bull; </>}
+                            {post.seo.readingTime} minutes
+                        </p>
                     </div>
                 </article>
             </a>

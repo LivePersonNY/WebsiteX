@@ -289,17 +289,7 @@ export const pageQuery = graphql`
                         height
                     }
                 }
-                author {
-                    node {
-                        id
-                        firstName
-                        lastName
-                        url
-                        avatar {
-                            url
-                        }
-                    }
-                }
+                postAuthors { nodes { id name slug } }
                 seo {
                     readingTime
                     opengraphType
@@ -347,17 +337,7 @@ export const pageQuery = graphql`
                         height
                     }
                 }
-                author {
-                    node {
-                        id
-                        firstName
-                        lastName
-                        url
-                        avatar {
-                            url
-                        }
-                    }
-                }
+                postAuthors { nodes { id name slug } }
                 seo {
                     readingTime
                     opengraphType
@@ -396,17 +376,7 @@ export const pageQuery = graphql`
                     height
                 }
             }
-            author {
-                node {
-                    id
-                    firstName
-                    lastName
-                    url
-                    avatar {
-                        url
-                    }
-                }
-            }
+            postAuthors { nodes { id name slug } }
             seo {
                 readingTime
                 opengraphType
